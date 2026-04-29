@@ -1,0 +1,115 @@
+Task 1. In Lecture 7 we discussed the Kerberos architecture and protocol. 
+Using the description of the protocol from 
+https://en.wikipedia.org/wiki/Kerberos_(protocol) draw the Client Service 
+Request step diagram following the same pattern and symbols as with the 
+other steps during the lecture (this is in the vicinity of slide 26).
+
+
+Task 2. Through the BB message you should have received a group 
+personalized file named lab2.zip for this task, check your inbox. 
+This file is group specific and you have to use it for solving this 
+assignment. In this ZIP file there is a pre-compiled Secret.class 
+file and the Main.java file that shows the sample usage of the interface 
+of the the Secret class. The Secret class has only two public methods:
+
+
+  void verifyPassword(String pw);
+
+  String getSecret();
+
+
+After creating an instance of the Secret class you first verify a 
+password (to simplify the exercise it only contains digits) and then you 
+can recover the secret embedded in the class with getSecret(). 
+Method getSecret() only returns the secret after successful verification 
+of the password, otherwise it gives null. To compile and run the code on 
+the command line you simply say (note: you need minimum Java 11 for this, 
+or in any case, if there are problems compiling this then it is probably 
+related to the Java compiler version):
+
+
+ javac Main.java
+
+ java Main
+
+
+Method verifyPassword(...) has a timing leak similar to the one discussed 
+in Lecture 8, moreover, the code has a deliberate delay of 10ms on each 
+character check to make measuring execution time easier. Your task is to 
+recover the password that the class expects and then use it to reveal the 
+secret which is the final answer to this exercise. The intended method of 
+attacking the Secret class is to do timing analysis through a crafted 
+Java code that measures execution time, however, any method that will 
+lead you to the discovery of the password and secret is acceptable 
+(apart from, obviously, using someone else’s solution). Finally, 
+regardless of the method, you should briefly describe how you did it.
+
+
+Hint 1: Using System.currentTimeMillis() to measure execution time should 
+be sufficient, even though it only measures time down to 1ms.
+
+
+Hint 2: Any timing experiments in Java may have to be repeated several 
+times to get the right result. This is because the JVM may introduce its 
+own execution delays caused by context switching or similar phenomena in 
+the OS (like caching).
+
+
+Bonus question (optional): can you also discover how is the secret that 
+you reveal related to the recovered password?
+
+
+Task 3. In Lecture 9 we discussed the timing and information leak in the 
+mutual authentication step of the BAC protocol quoting a possible code 
+revealing the weakness (slide ~41 on). Explain how to fix this 
+implementation issue, provide fixed code (does not have to compile or be 
+proper Java (Card), can be pseudo-code) that eliminates both issues.
+
+Task 4. Consider the file PIN.java file attached here:
+Provide a set of unit tests (preferably using JUnit) that would test the 
+method checkPin(int pin) according to the MC/DC requirements. Explain how 
+you chose the test data and constructed the corresponding test cases to 
+satisfy the MC/DC testing criteria. 
+
+
+Hint: The PIN class interface does not allow you to change the PIN state 
+directly, this is on purpose, as it would be insecure otherwise. To allow 
+the PIN object to be in different states, you can follow two strategies, 
+choose one:
+
+    Initialize a default PIN object and bring it to the desired state 
+    using the available API (for example, if you need to have it with only 
+    one try left, construct a PIN object and provide a wrong PIN twice).
+    Use the Java reflection API to manipulate the internals of the 
+    PIN object directly.
+
+
+Task 5. In the later parts of the course we discussed how to use ProVerif 
+to verify the security of the handshake protocol between Alice and Bob. 
+In the process we eliminated some flaws and proved some security 
+properties, however, we ended up with a protocol that still has the 
+replay attack on Alice possible. The complete ProVerif file is attached 
+to the exercise sheet. Fix the protocol to prevent replay attack on Alice 
+(hints on how to are included in the lecture), check it with ProVerif 
+(you can use the on-line interface at http://proverif20.paris.inria.fr) 
+that it is so.
+
+    Important note: it is very easy to construct trivially satisfiable 
+    queries in ProVerif, typically by having a contradiction in the 
+    assumptions, e.g., a mismatch in the function signatures between 
+    Alice and Bob which results in a protocol that terminates prematurely. 
+    For trivially satisfied queries ProVerif states (with little output) 
+    that a query processing is true, this is not sufficient. An indication 
+    that a query has been fully processed is when it also states 
+    "goal reachable" in the ProVerif log.
+
+
+Task 5 (Optional). The website https://challenges.re has a whole 
+collection of reverse engineering challenges. Pick one and try to solve 
+it. Describe the steps you took to get to the solution, and the result 
+(also if you are not successful). If you have problems picking up a 
+challenge, the proposed one is number 50 which should not be very 
+difficult: https://challenges.re/50/ (in essence, this one shows the 
+importance of having infinite, non-cyclic keys in the OTP cipher we 
+discussed during the beginning of the course).
+

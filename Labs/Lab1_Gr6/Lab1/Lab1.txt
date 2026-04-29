@@ -1,0 +1,88 @@
+Assignment Content
+
+Submission
+For the submission write a short report whenever any explanation or text is 
+required for the task, and for any programming tasks upload the commented 
+source files solving the task.
+
+Task 1. Go on the web and find information about a recent security problem in 
+IT, which is no older than 2 years and that has not been mentioned during the 
+lectures. Write a couple of paragraphs about the problem (try to stick to half 
+a page), possible consequences and impact, and currently existing solutions 
+(if any) to remedy the problem. Describe the social, economical, and legal 
+aspects of the problem.
+
+Task 2. In the second lecture we discussed the One-Time-Pad cipher and showed 
+that Eve’s guesses for the key are futile as she can get any reasonably looking 
+result. Check that the key she guessed indeed decrypts the ciphertext to “LATER”. 
+If it does, what should be the key stream to give “NEVER” instead. If it does 
+not, correct the key so that you do get “LATER”. You may do it “pen & paper” 
+style, or write a program or spreadsheet to help you out.
+
+Task 3. Develop an OTPOutputStream and OTPInputStream in Java that extend the
+resp. OutputStream/InputStream classes and take another input stream of key 
+data to provides encrypting / decrypting output and input streams that 
+utilize the OTP cipher. Develop a test program to show the use of your new 
+classes. The cipher should use the XOR method to encrypt and decrypt arbitrary 
+bytes data (rather than just capital letters of the classic OTP). Your classes 
+should follow the interface use rules of Java, which means that it should be 
+possible just to replace an instance of XStream in the existing Java code with 
+an OTPXStream and leave the remaining parts of the program that uses the 
+stream intact (unaware of any underlying cipher operations). 
+
+Task 4. Consider the classic RSA cipher. Assume that the two following prime 
+numbers are selected, P=7 and Q=11. Compute N and W. Select a valid public 
+exponent E. Given the selected public exponent E, compute the private exponent 
+D. What are the public key and private key here? Show an example encryption 
+and decryption with these keys.
+
+Task 5. In Lecture 3 we did RSA in Java using BigInteger numbers, in lecture 6 
+we used the “proper” API of Java for RSA. Write a Java program that verifies that 
+this is one and the same thing by using one method (ours or API) to encrypt and 
+the other to decrypt some message (sequence of bytes from a BigInteger). For 
+that you need to generate a full length RSA key (use any method you deem suitable, 
+Java API or OpenSSL) and take care of the padding. One problem you may encounter 
+in the process is the sign (first) bit of the BigInteger numbers, please refer 
+to the Java API documentation for details on how to properly initialize and 
+interpret BigInteger numbers.
+
+Task 6 (Optional). Try to do the same exercise as the previous one, but for 
+the DH key agreement, that is verify the functionality of the BigInteger 
+version of the algorithm and the API one to be the same. For that you have 
+to find out how the DH JCE API should be used. Do this task as a JUnit test.
+
+Task 7. Find an SSL protected (HTTPS) website with an invalid certificate 
+(by invalid we mean anything that your web browser is not OK with and 
+complains about / puts an exclamation mark in the address field), analyse 
+the certificate chain and identify the verification failure reason. 
+How serious is the reason? How did you go about finding such a website?
+
+Task 8. Solve the Day 25 challenge of Advent of Code 2020: 
+https://adventofcode.com/2020/day/25. Describe in words what you 
+effectively did in this challenge, in terms of our course contents and the 
+actual cipher that you broke here.
+
+Note: to get your challenge input you need to authenticate yourself to 
+the website, with Google, Twitter, or GitHub. This is safe and you are not 
+creating a separate account on the AoC website this way.
+
+Task 9. During Lecture 6 you have seen how to encrypt with AES in C using a 
+given key and initialisation vector, and we have seen how to encrypt with AES 
+in Java using Password Based Key Derivation. Do either of the two:
+
+Write an AES decryptor in Java that would decrypt data encrypted with aes-enc.c, 
+or Write an AES decryptor in C that would decrypt data encrypted with the Java 
+program presented during the lecture (and to be found on Blackboard). 
+In both cases provide a test data and example that would show that both 
+programs work with each other.
+
+Help: Windows users typically have problems compiling the C code without 
+installing a long chain of tools like CygWin. For this case it is better to 
+choose the first option (develop in Java) and use these test vectors generated 
+by aes-enc.c:
+
+Call: ./aes-enc 0123456789abcdef 0000000000000000 "Plain text"
+
+Call: ./aes-enc 0011223344556677 0123456789abcdef "Somewhat longer plain text with non-zero IV"
+
+Output: 9e4816cc13810b8424d788fbcd4b006b31bf45f5f9191072820ae0a545500c966cf22afda1002466a78b7e4ddf02587f
